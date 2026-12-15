@@ -1,3 +1,4 @@
+rootProject.name = 'izol'
 include ':app'
 
 include ':setup-wizard-lib'

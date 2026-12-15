@@ -29,6 +29,9 @@
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <application
         android:name=".ShelterApplication"
         android:allowBackup="false"
@@ -48,6 +51,24 @@
             </intent-filter>
         </activity>
 
+        <!-- Enabled only inside a managed profile owned by this app. No intent can grant access. -->
+        <activity android:name=".ui.DebugWindowActivity" android:enabled="false"
+            android:exported="true" android:excludeFromRecents="true"
+            android:label="@string/adb_label" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".receivers.DebugExpiry" android:exported="false"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Setup Wizard -->
         <activity android:name=".ui.SetupWizardActivity"
             android:theme="@style/SuwThemeMaterial.Light"
@@ -66,21 +87,21 @@
             android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
             android:exported="true">
             <intent-filter>
-                <action android:name="net.typeblog.shelter.action.FINALIZE_PROVISION" />
-                <action android:name="net.typeblog.shelter.action.START_SERVICE" />
-                <action android:name="net.typeblog.shelter.action.TRY_START_SERVICE" />
-                <action android:name="net.typeblog.shelter.action.INSTALL_PACKAGE" />
-                <action android:name="net.typeblog.shelter.action.UNINSTALL_PACKAGE" />
-                <action android:name="net.typeblog.shelter.action.UNFREEZE_AND_LAUNCH" />
-                <action android:name="net.typeblog.shelter.action.PUBLIC_UNFREEZE_AND_LAUNCH" />
-                <action android:name="net.typeblog.shelter.action.PUBLIC_FREEZE_ALL" />
-                <action android:name="net.typeblog.shelter.action.FREEZE_ALL_IN_LIST" />
+                <action android:name="io.github.fastchip.izol.action.FINALIZE_PROVISION" />
+                <action android:name="io.github.fastchip.izol.action.START_SERVICE" />
+                <action android:name="io.github.fastchip.izol.action.TRY_START_SERVICE" />
+                <action android:name="io.github.fastchip.izol.action.INSTALL_PACKAGE" />
+                <action android:name="io.github.fastchip.izol.action.UNINSTALL_PACKAGE" />
+                <action android:name="io.github.fastchip.izol.action.UNFREEZE_AND_LAUNCH" />
+                <action android:name="io.github.fastchip.izol.action.PUBLIC_UNFREEZE_AND_LAUNCH" />
+                <action android:name="io.github.fastchip.izol.action.PUBLIC_FREEZE_ALL" />
+                <action android:name="io.github.fastchip.izol.action.FREEZE_ALL_IN_LIST" />
                 <!-- We need two of these to avoid being prompted with an action chooser dialog -->
                 <!-- When the intent is actually already forwarded to work profile -->
-                <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE" />
-                <action android:name="net.typeblog.shelter.action.START_FILE_SHUTTLE_2" />
-                <action android:name="net.typeblog.shelter.action.SYNCHRONIZE_PREFERENCE" />
-                <action android:name="net.typeblog.shelter.action.PACKAGEINSTALLER_CALLBACK" />
+                <action android:name="io.github.fastchip.izol.action.START_FILE_SHUTTLE" />
+                <action android:name="io.github.fastchip.izol.action.START_FILE_SHUTTLE_2" />
+                <action android:name="io.github.fastchip.izol.action.SYNCHRONIZE_PREFERENCE" />
+                <action android:name="io.github.fastchip.izol.action.PACKAGEINSTALLER_CALLBACK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -116,8 +137,8 @@
 
         <!-- A FileProvider that proxies opened Fd from the other profile -->
         <provider
-            android:name="net.typeblog.shelter.util.FileProviderProxy"
-            android:authorities="net.typeblog.shelter.files"
+            android:name="io.github.fastchip.izol.support.FileProviderProxy"
+            android:authorities="io.github.fastchip.izol.files"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data
@@ -127,8 +148,8 @@
 
         <!-- A DocumentsProvider that lists files in another profile -->
         <provider
-            android:name="net.typeblog.shelter.util.CrossProfileDocumentsProvider"
-            android:authorities="net.typeblog.shelter.documents"
+            android:name="io.github.fastchip.izol.support.CrossProfileDocumentsProvider"
+            android:authorities="io.github.fastchip.izol.documents"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS"
             android:exported="true"

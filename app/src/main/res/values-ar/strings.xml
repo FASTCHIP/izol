@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="first_run_alert">أنت على وشك إعداد العازل.\n\nيعتمد هذا التطبيق على ميزة ملف العمل في أندرويد لعزل التطبيقات. إذا كنت تستخدم نسخة أندرويد معدله او مخصصه بصانع الهاتف (مثل MIUI) ، يجب عليك الآن الخروج و عدم استخدام هذا التطبيق.\n\nإذا اخترت المتابعة ، فسيقوم العازل بإعداد ملف العمل.\n\nإذا كنت مطورًا وترغب في جعل العازل يعمل على الأجهزة غير المتوافقة مثل MIUI ، فإن طلبات التعديل تكون دائمًا موضع ترحيب. المطور غير مسؤول إطلاقًا في حالة حدوث مشكله بجهازك غير متوافق.</string>
+
     <string name="first_run_alert_cancel">وداعًا</string>
     <string name="first_run_alert_continue">إكمال</string>
     <string name="device_admin_desc">خدمة عزل التطبيقات</string>
@@ -27,8 +27,8 @@
     <string name="settings_version">النسخة</string>
     <string name="settings_source_code">كود المصدر</string>
     <string name="settings_bug_report">الإبلاغ عن الأخطاء / تتبع المشاكل</string>
-    <string name="device_admin_toast">يجب منح إذن إدارة الجهاز لالعازل للعمل. حاول مرة اخرى.</string>
-    <string name="provision_still_pending">…الرجاء الانتظار بينما نقوم بإعداد ملف عمل العازل لك </string>
+
+
     <string name="provision_finished">اكتمل إعداد العازل. جاري إعادة تشغيل العازل الآن. إذا لم يبدأ العازل تلقائيًا، يمكنك بدءه مرة أخرى من مشغّلك.</string>
     <string name="msg_device_unsupported">تم رفض الإذن أو جهاز غير مدعوم</string>
     <string name="work_profile_not_found">لم يتم العثور على ملف العمل. يرجى إعادة تشغيل التطبيق لإعادة توفير الملف الشخصي.</string>
@@ -71,7 +71,7 @@
     <string name="service_auto_freeze_now">تجميد الآن</string>
     <string name="setup_wizard_please_wait">من فضلك انتظر…</string>
     <string name="documents_ui">فتح واجهة المستندات</string>
-    <string name="setup_wizard_welcome">مرحبًا بك في Shelter</string>
+    <string name="setup_wizard_welcome">مرحبًا بك في izol</string>
     <string name="search">بحث</string>
     <string name="settings_translate">ترجمة</string>
     <string name="settings_block_contacts_searching">منع البحث عن جهات الاتصال</string>
@@ -79,7 +79,7 @@
     <string name="finish_provision_title">اضغط هنا لإنهاء إعداد العازل</string>
     <string name="finish_provision_desc">تهانينا! أنا على بعد ضغطة واحدة من إنهاء إعداد العازل.</string>
     <string name="launch_app_fail">لا يمكن تشغيل التطبيق %s لأنه لا واجهة مستخدم له.</string>
-    <string name="setup_wizard_welcome_text">Shelter هو تطبيق يساعدك على تشغيل التطبيقات الأخرى في ملف تعريف منفصل. يقوم بذلك عن طريق الاستفادة من ميزة <b>الملف الشخصي للعمل</b> في Android.
+    <string name="setup_wizard_welcome_text">izol هو تطبيق يساعدك على تشغيل التطبيقات الأخرى في ملف تعريف منفصل. يقوم بذلك عن طريق الاستفادة من ميزة <b>الملف الشخصي للعمل</b> في Android.
 \n
 \nانقر \"التالي\"، وسنوفر لك المزيد من المعلومات حول العازل، وسترشدك خلال عملية الإعداد.
 \n

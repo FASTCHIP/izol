@@ -1,51 +1,47 @@
-Shelter
-===
+# izol
 
-Shelter is a Free and Open-Source (FOSS) app that leverages the "Work Profile" feature of Android to provide an isolated space that you can install or clone apps into.
+<img src="metadata/en-US/images/icon.png" width="96" alt="Значок izol" align="right">
 
-Downloads
-===
+**Рабочий профиль Android для личного телефона.** Устанавливайте вторую копию приложения с отдельными данными и разрешениями, замораживайте её, когда она не нужна. Независимый форк [Shelter](https://github.com/PeterCxy/Shelter), не официальный релиз Shelter.
 
-- [F-Droid](https://f-droid.org/app/net.typeblog.shelter) (Signed by F-Droid)
-- Custom F-Droid Repository (Signed by PeterCxy, contains latest development versions):
-  - [Click here](fdroidrepos://fdroid.typeblog.net/repo/?fingerprint=1A7E446C491C80BC2F83844A26387887990F97F2F379AE7B109679FEAE3DBC8C) to add from your phone
-  - Or scan the following QR-code:  
-  ![](fdroid_custom_repo.png)
-  - Or setup manually:
-    - Url: https://fdroid.typeblog.net/repo
-    - Fingerprint: `1A 7E 44 6C 49 1C 80 BC 2F 83 84 4A 26 38 78 87 99 0F 97 F2 F3 79 AE 7B 10 96 79 FE AE 3D BC 8C`
+[Скачать тестовый APK](https://github.com/FASTCHIP/izol/releases/download/v0.1.0-beta.1/izol-0.1.0-beta.1.apk) · [SHA-256](https://github.com/FASTCHIP/izol/releases/download/v0.1.0-beta.1/SHA256SUMS) · [Сообщить о проблеме](https://github.com/FASTCHIP/izol/issues)
 
-You cannot switch between versions listed above that have different signature without uninstalling Shelter first.
+> **Предварительная версия.** Проверяйте на тестовом устройстве без рабочего профиля. `io.github.fastchip.izol` не заменяет `net.typeblog.shelter` и не принимает управление его профилем. Не удаляйте существующий профиль для проверки: при удалении Android стирает его приложения и локальные данные. На физическом устройстве эта сборка пока не проверена.
 
-Features
-===
+## Как пользоваться
 
-- Installing apps inside a work profile for isolation
-- "Freeze" apps inside the work profile to prevent them from running or being woken up when you are not actively using them
-- Installing two copies of the same app on the same device
+1. Установите APK на совместимое устройство (Android 7+, поддержка управляемых профилей). Откройте **izol** и прочтите системный диалог о полномочиях администратора профиля.
+2. После создания профиля выберите приложение на основной вкладке и клонируйте в **izol**. Копии с портфелем имеют отдельные настройки. Данные и вход в аккаунт не копируются.
+3. Проверяйте разрешения в рабочей копии. Не замораживайте навигацию, проигрыватели и приложения, если они должны работать при выключенном экране. Изоляция сама по себе не отключает аналитику.
 
-Discussion & Support
-===
+## Временная отладка профиля
 
-- [Mailing List](https://lists.sr.ht/~petercxy/shelter)
-- Matrix Chat Room: #shelter:neo.angry.im
+На Android 11 и новее откройте **izol · ADB** со значком портфеля в рабочем профиле, которым управляет именно izol. Этот экран не предоставляет доступ к профилю другой организации. Если профиль изначально не ограничивает отладку, временный сеанс не нужен и не запускается.
 
-__The GitHub Issue list and pull requests are not checked regularly. Please use the mailing list instead.__
+* Функция не включает USB/Wi-Fi отладку и не авторизует компьютер. Отключите недоверенные компьютеры: ранее авторизованные хосты могут получить доступ к управлению рабочими приложениями. Требуется защищённая блокировка экрана.
+* При необходимости разрешите точные таймеры для рабочей копии. Нажмите кнопку и подтвердите действие через системный диалог. При отказе, отсутствии таймера или невозможности снять собственное ограничение сеанс не открывается.
+* Оставьте экран открытым. Кнопка завершения, уход с экрана или истечение пяти минут запускают возврат запрета. Есть резервный будильник, восстановление при новом старте процесса, загрузке и обновлении. Это не аппаратная гарантия срока: принудительная остановка, пауза профиля или задержки ОС могут помешать восстановлению. Не останавливайте и не замораживайте профиль во время сеанса.
+* После сеанса проверьте статус на экране и отказ в `adb shell pm list packages --user ID` (подставьте номер своего рабочего профиля). Если запрет не подтверждён, отключите отладку на телефоне, отсоедините компьютер и повторите возврат запрета.
 
-Caveats & Known Issues
-===
+## Что изменилось
 
-- Some caveats and known issues are discussed during the setup process of Shelter. __Please read through text in the setup wizard carefully__.
-- Shelter is only as safe as the Work Profile implementation of the Android OS you are using. For details, see <https://support.google.com/work/android/answer/6191949?hl=en>
+* Раздельные идентификаторы приложения, обработчиков и файловых провайдеров, собственный значок. Название канала уведомлений никогда не берётся из пустого перевода; существующие каналы не перезаписываются.
+* Временная отладка без внешней команды выдачи доступа, таймер по монотонным часам и проверка политики после изменения. Новые разрешения `SCHEDULE_EXACT_ALARM` и `RECEIVE_BOOT_COMPLETED` нужны для возврата запрета.
+* Исправлена обработка пустого результата MediaStore, закрывается курсор. Повторный запуск главного окна не переиспользует входящий Intent.
 
-State of the Project, Feature Requests, etc.
-===
+## Сборка
 
-Since Shelter simply makes use of the Work Profile APIs exposed by Android, there is a limited set of features that are possible to implement via the app. As we do not intend on leveraging (or "abusing") adb privileges, the features of Shelter can only be a strict subset of the exposed, unprivileged APIs.
+JDK 17, Android SDK Platform 34 и 35, Build Tools 35.0.0, `ANDROID_HOME` и `JAVA_HOME`. В PowerShell:
 
-As a result, we do not intend on adding a lot of new features to Shelter going forward, unless there is to be big changes in the capabilities of work profile APIs. Shelter is currently in an effective **maintenance mode**. Nevertheless, the author is still committed to regularly **adapting Shelter to all new Android versions as soon as possible after they are released** -- this includes upgrading the target SDK level, adapting to any new features or restrictions introduced by the new Android version, updating all dependencies, and so on. The author still relies on Shelter for his daily life, so Shelter will **not** become abandonware in the forseeable future.
+```powershell
+git clone --recurse-submodules https://github.com/FASTCHIP/izol.git
+cd izol
+git submodule update --init --recursive
+.\gradlew.bat :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+```
 
-Uninstalling
-===
+В Linux/macOS используйте `./gradlew`. APK без подписи: `app/build/outputs/apk/release/app-release-unsigned.apk`. Собственные сборки подписывайте своим ключом через `apksigner`. Для обновлений требуется та же подпись. Автоматический ZIP GitHub не содержит подмодуль, поэтому используйте Git. Проверки вручную — в [TESTING.md](TESTING.md).
 
-To uninstall Shelter, please delete the work profile first in Settings -> Accounts, and then uninstall the Shelter app normally.
+## Происхождение и лицензия
+
+Изменённая версия от FASTCHIP, 15 декабря 2026 г. Основа — [PeterCxy/Shelter, 0afac87](https://github.com/PeterCxy/Shelter/commit/0afac87b2dc34e58652d6bb3cebb61b1baaf1b98), автор PeterCxy и участники проекта. Сохранены история, уведомления и [GNU GPL v3](LICENSE). Мастер настройки — [SetupWizardLibrary](https://github.com/PeterCxy/SetupWizardLibrary/tree/ae5ee4b4a0fb380c99e05f53b753cc86b212f1dd), Apache 2.0. [История Shelter](CHANGELOG.md). Поддержка этой сборки — в Issues этого репозитория.

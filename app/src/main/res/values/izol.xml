@@ -1,0 +1,14 @@
+<resources>
+    <string name="adb_label" translatable="true">izol · ADB</string>
+    <string name="adb_hint">Open the badged izol · ADB icon in the work profile. Temporary access is only available in a profile created by izol.</string>
+    <string name="adb_notice">Five-minute session\n\nPreviously authorized computers may manage work apps and permissions. Disconnect untrusted hosts. This does not enable USB debugging or change keys.\n\nStay on this screen. Leaving ends the session. If the system interrupts the app, return here to verify the restriction.</string>
+    <string name="adb_locked">Profile debugging is restricted</string>
+    <string name="adb_other">No debugging restriction. No active izol session.</string>
+    <string name="adb_start">Confirm five minutes of access</string>
+    <string name="adb_end">Restore restriction now</string>
+    <string name="adb_time">Access open · %1$d:%2$02d left</string>
+    <string name="adb_error">Session not opened. A secure screen lock and a restriction owned by izol are required. Check device policy.</string>
+    <string name="adb_retry">Could not confirm restriction. Disable debugging on the device and retry.</string>
+    <string name="adb_alarm">Allow exact alarms</string>
+    <string name="adb_alarm_error">Exact alarms unavailable. Access not opened.</string>
+</resources>
